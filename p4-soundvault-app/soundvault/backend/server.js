@@ -25,5 +25,10 @@ app.get("/api/albums", (req, res) => {
     res.json(albums);
 })
 
+app.post("/api/albums", (req, res) => {
+    const newAlbum = {id: Date.now(), ...req.body} //Used date.now for unique ID
+    albums.push(newAlbum);
+    res.status(201).json(newAlbum);
+}) // Passed some data on Thunder Client and was able place one entry successfully
 
 app.listen(PORT, () => console.log(`Currently listening on port ${PORT}`))
