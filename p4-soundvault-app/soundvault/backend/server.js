@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
 
+dotenv.config();
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -30,6 +32,16 @@ app.post("/api/albums", (req, res) => {
     albums.push(newAlbum);
     res.status(201).json(newAlbum);
 }) // Passed some data on Thunder Client and was able place one entry successfully
+
+app.get("/api/albums/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const album = albums.find(a => a.id === id);
+    if (!album) {
+        return res.status(404).json({message: "Album not found"});
+    }
+
+    res.json(album);
+})
 
 app.put("/api/albums/:id", (req, res) => {
     const id = parseInt(req.params.id);
