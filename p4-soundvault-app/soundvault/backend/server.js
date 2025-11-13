@@ -31,4 +31,17 @@ app.post("/api/albums", (req, res) => {
     res.status(201).json(newAlbum);
 }) // Passed some data on Thunder Client and was able place one entry successfully
 
+app.put("/api/albums/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    albums = albums.map( (album) => (album.id === id ? {...album, ...req.body} : album));
+    res.json({message: "Album Updated"});
+})
+
+app.delete("/api/albums/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  albums = albums.filter(album => album.id !== id);
+  res.json({ message: "Album deleted" });
+});
+
+
 app.listen(PORT, () => console.log(`Currently listening on port ${PORT}`))
