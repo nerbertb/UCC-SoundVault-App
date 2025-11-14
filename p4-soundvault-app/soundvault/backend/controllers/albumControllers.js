@@ -33,3 +33,31 @@ export const getAlbumById = async (req, res, next) => {
     next(error);
   }
 };
+
+export const updateAlbum = async (req, res, next) => {
+  try {
+    const updated = await Album.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
+    if (!updated) return res.status(404).json({message: "Album not found"});
+    
+    res.json(updated);
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+export const deleteAlbum = async (req, res, next) => {
+  try {
+    const album = await Album.findByIdAndUpdate(
+      req.params.id,
+      { is_deleted: true },
+      { new: true }
+    );
+    if (!album) return res.status(404).json({ message: "Album not found" });
+    res.json({ message: "Album soft-deleted" });
+  } catch (error) {
+    next(error);
+  }
+};
