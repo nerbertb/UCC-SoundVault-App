@@ -7,6 +7,10 @@ function AlbumList() {
   const [form, setForm] = useState({title: "", artist: ""});
   const [albums, setAlbums] = useState([])
 
+  useEffect(()=> {
+   fetchAlbums().then(setAlbums); 
+  },[]);
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -14,6 +18,8 @@ function AlbumList() {
     setAlbums([...albums, newAlbum]);
     setForm({title: "", artist: ""});
   }
+
+  // 
   return (
     <div>
       <h1>My Album Collection</h1>
@@ -22,6 +28,14 @@ function AlbumList() {
         <input type="text" placeholder='Artist' value={form.artist} onChange={(e) => setForm({...form, artist: e.target.value})} required/>
         <button>Add</button>
       </form>
+
+      <ul>
+        {albums.map((album) => (
+          <li key={album._id}>
+            <strong>{album.title}</strong> - {album.artist}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
