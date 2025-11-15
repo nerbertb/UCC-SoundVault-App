@@ -62,18 +62,28 @@ function AlbumList() {
   };
 
   return (
-    <div className='flex flex-col justify-center items-center max-h-screen my-10 gap-10'>
-      <h1 className='text-5xl poppins-bold'>SoundVault - Music Album Collection</h1>
-      <h3 className='text-md poppins-light'>A full-stack app where users can manage and browse a personal music collection (albums or records).</h3>
-      <h2 className='text-3xl poppins-semibold'>My Album Collection</h2>
-      <form onSubmit={handleSubmit} className='flex flex-col gap-5  justify-center items-center'>
+    <div className="flex flex-col justify-center items-center h-full gap-10 text-white">
+      <h1 className="text-5xl poppins-bold text-center text-[#FFCB71]">
+        SoundVault - Music Album Collection
+      </h1>
+      <h3 className="text-md poppins-light text-center">
+        A full-stack app where users can manage and browse a personal music
+        collection (albums or records).
+      </h3>
+      <h2 className="text-3xl poppins-semibold text-[#FFCB71]">
+        My Album Collection
+      </h2>
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-5  justify-center items-center"
+      >
         <input
           type="text"
           placeholder="Album Title"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
           required
-          className='w-80'
+          className="w-80 bg-white text-gray-600 rounded"
         />
         <input
           type="text"
@@ -81,23 +91,31 @@ function AlbumList() {
           value={form.artist}
           onChange={(e) => setForm({ ...form, artist: e.target.value })}
           required
-
-          className='w-80'
+          className="w-80 bg-white text-gray-600 rounded"
         />
-        <br />
-        <button className='w-80'>Add</button>
+        <button className="w-80 bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">
+          Add
+        </button>
       </form>
 
-      <ul>
+      <ul className="flex flex-col justify-center items-stretch gap-2">
         {albums.map((album) => (
-          <li key={album._id}>
+          <li key={album._id} className="flex flex-row gap-10 justify-between">
             <strong>{album.title}</strong> - {album.artist}
-            <button
-              onClick={() => handleEdit(album._id, album.title, album.artist)}
-            >
-              Edit
-            </button>
-            <button onClick={() => handleDelete(album._id)}>Delete</button>
+            <div className='flex gap-2'>
+              <button
+                onClick={() => handleEdit(album._id, album.title, album.artist)}
+                className=" bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded"
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => handleDelete(album._id)}
+                className="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded"
+              >
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>
