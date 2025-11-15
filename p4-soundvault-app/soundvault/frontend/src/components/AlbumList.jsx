@@ -66,10 +66,13 @@ function AlbumList() {
       <h1 className="text-5xl poppins-bold text-center text-[#FFCB71]">
         SoundVault - Music Album Collection
       </h1>
+      <div className='flex flex-row items-center justify-center gap-10'>
       <h3 className="text-md poppins-light text-center">
-        A full-stack app where users can manage and browse a personal music
+        A full-stack app where users can manage <br />and browse a personal music
         collection (albums or records).
       </h3>
+      <img src="../public/headset.jpg" alt="" className='size-80 rounded hover:-translate-y-1 hover:scale-110 transition delay-150 duration-300 ease-in-out'/>
+      </div>
       <h2 className="text-3xl poppins-semibold text-[#FFCB71]">
         My Album Collection
       </h2>
