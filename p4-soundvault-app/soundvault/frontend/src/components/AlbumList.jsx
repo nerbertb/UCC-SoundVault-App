@@ -62,15 +62,18 @@ function AlbumList() {
   };
 
   return (
-    <div>
-      <h1>My Album Collection</h1>
-      <form onSubmit={handleSubmit}>
+    <div className='flex flex-col justify-center items-center max-h-screen my-10 gap-10'>
+      <h1 className='text-5xl poppins-bold'>SoundVault - Music Album Collection</h1>
+      <h3 className='text-md poppins-light'>A full-stack app where users can manage and browse a personal music collection (albums or records).</h3>
+      <h2 className='text-3xl poppins-semibold'>My Album Collection</h2>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-5  justify-center items-center'>
         <input
           type="text"
           placeholder="Album Title"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
           required
+          className='w-80'
         />
         <input
           type="text"
@@ -78,8 +81,11 @@ function AlbumList() {
           value={form.artist}
           onChange={(e) => setForm({ ...form, artist: e.target.value })}
           required
+
+          className='w-80'
         />
-        <button>Add</button>
+        <br />
+        <button className='w-80'>Add</button>
       </form>
 
       <ul>
