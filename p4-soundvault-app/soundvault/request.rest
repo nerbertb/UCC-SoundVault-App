@@ -1,0 +1,3 @@
+
+
+GET  http://localhost:5000/api/albums/69180e1b226d796d718d8c68

@@ -9,12 +9,12 @@ import {
     deleteAlbum,
 } from '../controllers/albumControllers.js';
 
-const router =  express.Router();
+const router =  new Router();
 
 router.post('/', createAlbum);
 router.get('/', getAlbums);
 router.get('/:id', getAlbumById);
-router.post('/:id', updateAlbum);
+router.put('/:id', updateAlbum);
 router.delete('/:id', deleteAlbum);
 
 export default router
