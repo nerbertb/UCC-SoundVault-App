@@ -1,4 +1,4 @@
-import { Album } from '../models/albumModel';
+import { Album } from '../models/albumModel.js';
 
 export const createAlbum = async (req, res, next) => {
   try {

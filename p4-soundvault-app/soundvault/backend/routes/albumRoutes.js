@@ -1,13 +1,15 @@
 import express from 'express';
+import { Router } from 'express';
+
 import {
     createAlbum,
     getAlbums,
     getAlbumById,
     updateAlbum,
     deleteAlbum,
-} from '../controllers/albumControllers';
+} from '../controllers/albumControllers.js';
 
-const router = express.Router();
+const router =  express.Router();
 
 router.post('/', createAlbum);
 router.get('/', getAlbums);
