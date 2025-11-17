@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Price Alert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Crypto Price Alert</h1>
+        <p>Track live price and set alert</p>
+        <p>Choose a coin to check for the current price and set the target price to get notified.</p>
+
+        <select name="" id="coin-select">
+        <option value="bitcoin" id='bitoy'>Bitcoin (BTC)</option>
+            <option value="ripple">XRP (XRP)</option>
+            <option value="ethereum">Ethereum (ETH)</option>
+            <option value="solana">Solana (SOL)</option>
+            <option value="binancecoin">BNB (BNB)</option>
+        </select>
+
+        <div class="price" id="current-price">$ 0.00</div>
+
+        <input type="number" id='alert-price' placeholder="Enter alert price in (USD)">
+        <button onclick="setAlert()">Set Alert</button>
+
+        <p id="status-msg"></p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
